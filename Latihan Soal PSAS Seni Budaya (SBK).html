@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal PSAS Seni Budaya / Seni Tari (SBK)</title>
+  <!-- Font Inter untuk keterbacaan optimal pada layar desktop maupun mobile -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            bgBase: '#07070d',
+            bgPanel: '#0e0e18',
+            bgCard: '#141422',
+            bgHover: '#1c1c30',
+            borderSubtle: '#262640',
+            neonGreen: '#00ff88',
+            neonRed: '#ff3366',
+            neonPurple: '#a855f7',
+          },
+          boxShadow: {
+            glowPurple: '0 0 26px -4px rgba(168, 85, 247, 0.35)',
+            glowGreen: '0 0 24px -4px rgba(0, 255, 136, 0.3)',
+            glowRed: '0 0 24px -4px rgba(255, 51, 102, 0.3)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0e0e18;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b2b47;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a855f7;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-bgBase text-slate-100 font-sans antialiased min-h-screen selection:bg-neonPurple selection:text-white">
+  <!-- Efek cahaya ambient latar belakang -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-36 -left-28 w-96 h-96 rounded-full bg-neonPurple/15 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-28 w-96 h-96 rounded-full bg-neonGreen/10 blur-3xl"></div>
+    <div class="absolute -bottom-36 left-1/3 w-96 h-96 rounded-full bg-neonRed/10 blur-3xl"></div>
+  </div>
+
+  <!-- Container Utama -->
+  <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
+    <!-- Header Aplikasi -->
+    <header class="rounded-2xl bg-bgPanel/90 border border-neonPurple/35 shadow-glowPurple p-5 sm:p-7 mb-6 backdrop-blur-md">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-2">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 text-xs font-extrabold uppercase tracking-wider rounded-full bg-neonPurple/20 text-neonPurple border border-neonPurple/40">
+              PSAS • Seni Budaya (SBK)
+            </span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-bgCard text-slate-300 border border-borderSubtle">
+              Fokus Materi: Seni Tari
+            </span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-neonGreen/15 text-neonGreen border border-neonGreen/35">
+              50 Soal Pilihan Ganda (A–E)
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Latihan Soal PSAS <span class="text-neonPurple">Seni Budaya / Seni Tari (SBK)</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-3xl leading-relaxed">
+            Kerjakan 50 soal yang disusun sesuai urutan indikator kisi-kisi PSAS Seni Tari. Kunci jawaban dan pembahasan disembunyikan selama pengerjaan, dan akan muncul otomatis beserta nilai (skala 0–100) setelah kamu menekan tombol <strong class="text-neonGreen">Kumpulkan Jawaban</strong>.
+          </p>
+        </div>
+
+        <!-- Ringkasan Progres & Skor di Header -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 self-start lg:self-center">
+          <div class="rounded-xl bg-bgCard border border-borderSubtle px-4 py-3 min-w-[125px]">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Terjawab</div>
+            <div id="headerAnsweredText" class="text-xl font-extrabold text-neonPurple mt-0.5">0 / 50</div>
+          </div>
+          <div class="rounded-xl bg-bgCard border border-borderSubtle px-4 py-3 min-w-[125px]">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Skor Akhir</div>
+            <div id="headerScoreText" class="text-xl font-extrabold text-slate-400 mt-0.5">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indikator Progres Jawaban -->
+      <div class="mt-5 pt-4 border-t border-borderSubtle">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-2">
+          <span id="progressText" class="font-medium text-slate-300">Progres Pengerjaan: 0 dari 50 soal terjawab (0%)</span>
+          <span id="modeBadge" class="inline-flex items-center gap-2 font-semibold text-neonPurple">
+            <span class="w-2 h-2 rounded-full bg-neonPurple animate-pulse"></span>
+            Kunci Jawaban Terkunci (Mode Ujian)
+          </span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-bgCard overflow-hidden border border-borderSubtle p-0.5">
+          <div id="progressBar" class="h-full rounded-full bg-gradient-to-r from-neonPurple via-purple-400 to-neonGreen transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Kartu Hasil Nilai Otomatis (Tersembunyi sebelum Kumpulkan Jawaban ditekan) -->
+    <section id="scoreResultCard" class="hidden rounded-2xl bg-bgPanel/95 border border-neonPurple/45 shadow-glowPurple p-5 sm:p-7 mb-7 backdrop-blur-md">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-neonGreen/15 text-neonGreen border border-neonGreen/40">
+            Hasil Penilaian Otomatis
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+            Nilai Kamu: <span id="finalScoreValue" class="text-neonGreen">0</span><span class="text-lg sm:text-xl text-slate-400 font-semibold"> / 100</span>
+          </h2>
+          <p id="finalFeedbackMessage" class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed"></p>
+        </div>
+
+        <!-- Rincian Benar, Salah, dan Kosong -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+          <div class="rounded-xl bg-neonGreen/10 border border-neonGreen/45 p-3.5 sm:p-4 text-center shadow-glowGreen">
+            <div class="text-xs font-bold text-neonGreen uppercase tracking-wider">Benar</div>
+            <div id="statCorrect" class="text-2xl sm:text-3xl font-extrabold text-neonGreen mt-1">0</div>
+          </div>
+          <div class="rounded-xl bg-neonRed/10 border border-neonRed/45 p-3.5 sm:p-4 text-center shadow-glowRed">
+            <div class="text-xs font-bold text-neonRed uppercase tracking-wider">Salah</div>
+            <div id="statWrong" class="text-2xl sm:text-3xl font-extrabold text-neonRed mt-1">0</div>
+          </div>
+          <div class="rounded-xl bg-bgCard border border-borderSubtle p-3.5 sm:p-4 text-center">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Kosong</div>
+            <div id="statBlank" class="text-2xl sm:text-3xl font-extrabold text-slate-200 mt-1">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kontrol Filter Pembahasan & Tombol Ulangi Latihan -->
+      <div class="mt-6 pt-5 border-t border-borderSubtle flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter tampilan pembahasan">
+          <button type="button" data-filter="all" class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-neonPurple text-white border border-neonPurple transition cursor-pointer">
+            Semua (<span id="countAllTab">50</span>)
+          </button>
+          <button type="button" data-filter="wrong" class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-bgCard text-neonRed border border-neonRed/40 hover:bg-neonRed/15 transition cursor-pointer">
+            Salah (<span id="countWrongTab">0</span>)
+          </button>
+          <button type="button" data-filter="correct" class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-bgCard text-neonGreen border border-neonGreen/40 hover:bg-neonGreen/15 transition cursor-pointer">
+            Benar (<span id="countCorrectTab">0</span>)
+          </button>
+          <button type="button" data-filter="blank" class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-bgCard text-slate-300 border border-borderSubtle hover:bg-bgHover transition cursor-pointer">
+            Kosong (<span id="countBlankTab">0</span>)
+          </button>
+        </div>
+
+        <button type="button" id="retakeTopBtn" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-bgCard hover:bg-bgHover text-white border border-neonPurple/50 transition cursor-pointer">
+          ↻ Ulangi Latihan
+        </button>
+      </div>
+    </section>
+
+    <!-- Banner Notifikasi Non-Alert -->
+    <div id="notificationBar" class="hidden rounded-xl px-4 py-3 mb-6 text-xs sm:text-sm font-medium border transition-all" role="status" aria-live="polite"></div>
+
+    <!-- Layout Utama: Navigasi Nomor Soal (Kiri/Sticky) + Daftar Soal (Kanan) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Panel Navigasi Nomor 1 - 50 -->
+      <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-6 rounded-2xl bg-bgPanel/90 border border-borderSubtle p-4 sm:p-5 backdrop-blur-md">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-neonPurple"></span>
+            Navigasi Soal
+          </h2>
+          <span class="text-xs font-semibold text-slate-400">Nomor 1 – 50</span>
+        </div>
+
+        <!-- Legenda Warna Status Nomor -->
+        <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-400 mb-4 pb-3 border-b border-borderSubtle">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-bgCard border border-borderSubtle"></span> Kosong
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-neonPurple/35 border border-neonPurple"></span> Terjawab
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-neonGreen/25 border border-neonGreen"></span> Benar
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-neonRed/25 border border-neonRed"></span> Salah
+          </span>
+        </div>
+
+        <!-- Grid Tombol Nomor 1 - 50 -->
+        <div id="navGrid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 sm:gap-2"></div>
+
+        <!-- Tombol Aksi di Sidebar -->
+        <div class="mt-5 pt-4 border-t border-borderSubtle space-y-2.5">
+          <button type="button" id="submitSidebarBtn" class="w-full py-3 px-4 rounded-xl font-extrabold text-sm bg-gradient-to-r from-neonPurple to-neonGreen hover:brightness-110 text-bgBase shadow-glowGreen transition cursor-pointer">
+            Kumpulkan Jawaban
+          </button>
+          <button type="button" id="resetSidebarBtn" class="w-full py-2.5 px-4 rounded-xl font-semibold text-xs sm:text-sm bg-bgCard hover:bg-bgHover text-slate-300 border border-borderSubtle transition cursor-pointer">
+            Ulangi Latihan
+          </button>
+        </div>
+      </aside>
+
+      <!-- Daftar 50 Soal -->
+      <main class="lg:col-span-8 xl:col-span-9 space-y-5">
+        <div id="questionsList" class="space-y-5"></div>
+
+        <!-- Panel Kumpulkan Jawaban di Bagian Bawah -->
+        <div class="rounded-2xl bg-bgPanel/95 border border-neonPurple/35 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white">Selesai mengerjakan seluruh soal?</h3>
+            <p id="bottomHelperText" class="text-xs sm:text-sm text-slate-400 mt-0.5">
+              Tekan tombol Kumpulkan Jawaban untuk melihat skor akhir, kunci jawaban benar, serta pembahasan tiap soal.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+            <button type="button" id="resetBottomBtn" class="flex-1 sm:flex-initial py-3 px-4 rounded-xl font-semibold text-sm bg-bgCard hover:bg-bgHover text-slate-300 border border-borderSubtle transition cursor-pointer">
+              Ulangi Latihan
+            </button>
+            <button type="button" id="submitBottomBtn" class="flex-1 sm:flex-initial py-3 px-6 rounded-xl font-extrabold text-sm bg-gradient-to-r from-neonPurple to-neonGreen hover:brightness-110 text-bgBase shadow-glowGreen transition cursor-pointer">
+              Kumpulkan Jawaban
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer class="mt-10 pt-6 border-t border-borderSubtle/70 text-center text-xs text-slate-500">
+      Latihan Soal PSAS Seni Budaya / Seni Tari (SBK) • 50 Soal Pilihan Ganda Sesuai Kisi-Kisi Resmi.
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * Bank Data 50 Soal Pilihan Ganda (A, B, C, D, E) PSAS Seni Budaya / Seni Tari (SBK)
+     * Urutan nomor 1 s.d. 50 mengikuti pemetaan indikator Kisi-Kisi PSAS SBK secara presisi.
+     */
+    const QUESTIONS_BANK = [
+      // Soal 1, 2: Konsep Tari Kreasi (pengertian, ciri-ciri, dan perpaduan gerak tari kreasi)
+      {
+        id: 1,
+        topic: "Konsep Tari Kreasi",
+        question: "Tari kreasi baru merupakan jenis tari yang koreografinya bertolak dari tari tradisional atau pengembangan pola-pola gerak yang sudah ada. Ciri utama dari tari kreasi adalah...",
+        options: {
+          A: "Seluruh geraknya terikat mutlak pada pakem keraton tanpa boleh diubah sedikit pun",
+          B: "Mengutamakan kebebasan berekspresi dengan memadukan unsur gerak tradisi dan inovasi baru sesuai perkembangan zaman",
+          C: "Hanya boleh ditarikan secara tunggal dalam upacara keagamaan tertentu",
+          D: "Tidak memiliki struktur pola lantai, iringan musik, maupun konsep garapan",
+          E: "Selalu menggunakan gerakan akrobatik tanpa memperhatikan nilai estetika budaya"
+        },
+        answer: "B",
+        explanation: "Tari kreasi ditandai dengan kebebasan berekspresi penata tari dalam mengolah, mengembangkan, dan memadukan unsur tradisi maupun gerakan baru agar selaras dengan konteks masa kini."
+      },
+      {
+        id: 2,
+        topic: "Konsep Tari Kreasi",
+        question: "Dalam menciptakan sebuah karya tari kreasi yang harmonis, perpaduan gerak dilakukan dengan cara...",
+        options: {
+          A: "Menggabungkan motif gerak tradisi dengan eksplorasi gerak baru secara selaras sesuai tema dan iringan",
+          B: "Meniru persis seluruh urutan gerak tari klasik dari awal hingga akhir tanpa modifikasi",
+          C: "Menghilangkan seluruh unsur wiraga, wirama, dan wirasa dalam penampilan",
+          D: "Memisahkan gerakan tangan dan kaki agar tidak mengikuti ketukan musik",
+          E: "Menggunakan satu motif gerak yang diulang monoton tanpa variasi dinamika"
+        },
+        answer: "A",
+        explanation: "Perpaduan gerak tari kreasi mengintegrasikan motif gerak yang sudah ada (tradisi/rakyat) dengan hasil eksplorasi gerak baru sehingga tercipta kesatuan estetis yang mendukung tema."
+      },
+
+      // Soal 3, 4: Sumber Inspirasi Tari (sumber inspirasi penciptaan tari dari alam, manusia, dan binatang)
+      {
+        id: 3,
+        topic: "Sumber Inspirasi Tari",
+        question: "Seorang koreografer mengamati deburan ombak pantai, hembusan angin di pepohonan bambu, serta gemericik air sungai untuk dirangkai menjadi motif gerak tari. Sumber inspirasi penciptaan tari tersebut berasal dari...",
+        options: {
+          A: "Aktivitas ekonomi masyarakat kota",
+          B: "Perilaku satwa liar di hutan",
+          C: "Fenomena dan unsur lingkungan alam",
+          D: "Cerita legenda kepahlawanan kerajaan",
+          E: "Teknologi mesin industri modern"
+        },
+        answer: "C",
+        explanation: "Ombak, angin, pepohonan, dan aliran air merupakan fenomena alam yang sering dijadikan rangsang visual maupun kinestetik dalam penciptaan gerak tari."
+      },
+      {
+        id: 4,
+        topic: "Sumber Inspirasi Tari",
+        question: "Tari Merak dari Jawa Barat dan Tari Cendrawasih dari Bali merupakan contoh karya tari yang terinspirasi dari...",
+        options: {
+          A: "Gerak-gerik dan keindahan perilaku binatang",
+          B: "Aktivitas petani menanam padi di sawah",
+          C: "Proses pembuatan gerabah tradisional",
+          D: "Peristiwa peperangan pada masa lampau",
+          E: "Perubahan cuaca di daerah pegunungan"
+        },
+        answer: "A",
+        explanation: "Tari Merak dan Tari Cendrawasih menstilasi keindahan gerak, kepakan sayap, serta tingkah laku burung merak dan burung cenderawasih di habitatnya."
+      },
+
+      // Soal 5, 6, 7, 8, 9, 10: Proses Penciptaan Tari (pengertian dan kegiatan eksplorasi, improvisasi, evaluasi, dan komposisi)
+      {
+        id: 5,
+        topic: "Proses Penciptaan Tari",
+        question: "Tahap awal dalam proses penciptaan karya tari yang berupa kegiatan penjajakan, pencarian, dan penggalian berbagai kemungkinan gerak berdasarkan rangsang tertentu disebut...",
+        options: {
+          A: "Evaluasi",
+          B: "Komposisi",
+          C: "Eksplorasi",
+          D: "Pergelaran",
+          E: "Notasi tari"
+        },
+        answer: "C",
+        explanation: "Eksplorasi adalah tahap pencarian dan penjajakan berbagai kemungkinan gerak melalui rangsang visual, auditif, gagasan, atau kinestetik sebelum dipilih menjadi motif tari."
+      },
+      {
+        id: 6,
+        topic: "Proses Penciptaan Tari",
+        question: "Kegiatan mengembangkan gerak secara spontan saat merespons musik atau suasana tanpa perencanaan baku terlebih dahulu dalam proses berkarya tari disebut...",
+        options: {
+          A: "Improvisasi",
+          B: "Evaluasi",
+          C: "Dokumentasi",
+          D: "Stilasi busana",
+          E: "Evaluasi akhir"
+        },
+        answer: "A",
+        explanation: "Improvisasi merupakan kebebasan mencoba dan mengembangkan gerak secara spontan untuk menemukan variasi gerak baru yang segar dan ekspresif."
+      },
+      {
+        id: 7,
+        topic: "Proses Penciptaan Tari",
+        question: "Setelah melakukan eksplorasi dan improvisasi, koreografer memilih motif gerak yang paling sesuai dengan tema serta membuang gerak yang tidak relevan. Kegiatan seleksi dan penilaian gerak ini termasuk tahap...",
+        options: {
+          A: "Rangsang awal",
+          B: "Evaluasi",
+          C: "Pemanasan tubuh",
+          D: "Tata cahaya panggung",
+          E: "Penataan rias karakter"
+        },
+        answer: "B",
+        explanation: "Evaluasi adalah proses menimbang, memilih, dan menyaring hasil eksplorasi serta improvisasi agar hanya gerak yang efektif dan sesuai gagasan karya yang dipertahankan."
+      },
+      {
+        id: 8,
+        topic: "Proses Penciptaan Tari",
+        question: "Tahap menyusun, merangkai, dan menata motif-motif gerak terpilih menjadi satu kesatuan struktur karya tari yang utuh (awal, tengah, akhir) disebut...",
+        options: {
+          A: "Eksplorasi",
+          B: "Improvisasi",
+          C: "Komposisi (forming)",
+          D: "Observasi lapangan",
+          E: "Apersepsi"
+        },
+        answer: "C",
+        explanation: "Komposisi (forming) adalah tahap merangkai motif-motif gerak yang telah diseleksi menjadi sebuah bentuk koreografi yang terstruktur dan bermakna."
+      },
+      {
+        id: 9,
+        topic: "Proses Penciptaan Tari",
+        question: "Urutan tahapan proses penciptaan karya tari yang sistematis dari awal hingga terbentuk susunan gerak utuh adalah...",
+        options: {
+          A: "Komposisi → Evaluasi → Improvisasi → Eksplorasi",
+          B: "Evaluasi → Eksplorasi → Komposisi → Improvisasi",
+          C: "Eksplorasi → Improvisasi → Evaluasi → Komposisi",
+          D: "Improvisasi → Komposisi → Eksplorasi → Evaluasi",
+          E: "Komposisi → Eksplorasi → Evaluasi → Improvisasi"
+        },
+        answer: "C",
+        explanation: "Secara bertahap, penciptaan gerak tari dimulai dari Eksplorasi (pencarian), dilanjutkan Improvisasi (pengembangan spontan), Evaluasi (pemilihan), lalu Komposisi (penyusunan utuh)."
+      },
+      {
+        id: 10,
+        topic: "Proses Penciptaan Tari",
+        question: "Seorang siswa mendengarkan rekaman suara gamelan bertempo dinamis lalu menggerakkan tubuhnya mengikuti naluri irama untuk menemukan variasi gerak baru. Aktivitas yang dilakukan siswa tersebut merupakan contoh kegiatan...",
+        options: {
+          A: "Improvisasi gerak berdasarkan rangsang auditif",
+          B: "Evaluasi tata busana panggung",
+          C: "Penyusunan sinopsis pertunjukan",
+          D: "Pengaturan posisi lampu sorot",
+          E: "Pembuatan pola lantai statis"
+        },
+        answer: "A",
+        explanation: "Merespons rangsang suara/musik (auditif) dengan kebebasan gerak spontan untuk menemukan variasi baru merupakan ciri khas kegiatan improvisasi."
+      },
+
+      // Soal 11, 12: Gerak Tari Unsur Dasar (mengidentifikasi unsur ruang, waktu, dan tenaga dalam gerak tari)
+      {
+        id: 11,
+        topic: "Gerak Tari Unsur Dasar",
+        question: "Tiga unsur dasar utama yang membangun setiap gerak dalam seni tari adalah...",
+        options: {
+          A: "Panggung, kostum, dan tata rias",
+          B: "Ruang, waktu, dan tenaga",
+          C: "Naskah, dialog, dan akting",
+          D: "Garis, warna, dan tekstur",
+          E: "Melodi, harmoni, dan lirik"
+        },
+        answer: "B",
+        explanation: "Setiap gerak tari selalu terjadi di dalam ruang, membutuhkan durasi/tempo waktu, dan digerakkan oleh tenaga."
+      },
+      {
+        id: 12,
+        topic: "Gerak Tari Unsur Dasar",
+        question: "Dalam unsur dasar gerak tari, pengertian 'ruang' mencakup dua aspek penting, yaitu...",
+        options: {
+          A: "Ruang pribadi (jangkauan gerak tubuh penari) dan ruang umum (area panggung/tempat menari)",
+          B: "Ruang ganti penari dan ruang tunggu penonton",
+          C: "Ruang penyimpanan properti dan ruang operator suara",
+          D: "Ruang terbuka hijau dan ruang kelas teori",
+          E: "Ruang orkestra dan ruang tata rias"
+        },
+        answer: "A",
+        explanation: "Unsur ruang dalam tari terdiri atas ruang yang diciptakan oleh tubuh penari itu sendiri (ruang pribadi/volume gerak) serta ruang tempat penari bergerak (ruang pentas/umum)."
+      },
+
+      // Soal 13: Sumber Inspirasi Tari (inspirasi penciptaan tari dari lingkungan alam/manusia/binatang)
+      {
+        id: 13,
+        topic: "Sumber Inspirasi Tari",
+        question: "Tari Nelayan dan Tari Tenun merupakan contoh tari kreasi yang mengambil sumber inspirasi dari...",
+        options: {
+          A: "Kehidupan dan aktivitas kerja manusia sehari-hari",
+          B: "Gerakan hewan nokturnal di malam hari",
+          C: "Fenomena gerhana matahari total",
+          D: "Kisah mitologi dewa-dewi luar negeri",
+          E: "Bentuk bangunan pencakar langit"
+        },
+        answer: "A",
+        explanation: "Tari Nelayan dan Tari Tenun mengangkat aktivitas keseharian manusia (menjala ikan, mendayung, menenun kain) yang distilasi menjadi gerak tari estetis."
+      },
+
+      // Soal 14, 15: Unsur dan Tujuan Tari Kreasi (tujuan penciptaan tari kreasi serta penyusunan rangkaian gerak tari)
+      {
+        id: 14,
+        topic: "Unsur dan Tujuan Tari Kreasi",
+        question: "Salah satu tujuan utama penciptaan tari kreasi baru dalam perkembangan seni pertunjukan Indonesia adalah...",
+        options: {
+          A: "Menghapus keberadaan tari tradisional daerah agar tidak lagi dipelajari generasi muda",
+          B: "Mengaktualisasikan gagasan kreatif koreografer serta melestarikan nilai budaya melalui kemasan yang segar dan komunikatif",
+          C: "Menggantikan seluruh fungsi upacara adat dengan hiburan komersial semata",
+          D: "Membatasi kreativitas seniman agar hanya meniru gaya tari mancanegara",
+          E: "Menghilangkan identitas kedaerahan dalam setiap pertunjukan seni"
+        },
+        answer: "B",
+        explanation: "Tari kreasi diciptakan untuk menyalurkan inovasi artistik sekaligus menjaga relevansi warisan budaya agar tetap hidup dan diapresiasi masyarakat masa kini."
+      },
+      {
+        id: 15,
+        topic: "Unsur dan Tujuan Tari Kreasi",
+        question: "Dalam menyusun rangkaian gerak tari kreasi agar tidak terasa membosankan bagi penonton, koreografer perlu memperhatikan...",
+        options: {
+          A: "Kesatuan tema, variasi dinamika gerak, transisi antarmotif yang halus, dan keseimbangan komposisi",
+          B: "Pengulangan satu gerakan tangan yang sama selama sepuluh menit penuh",
+          C: "Penghapusan jeda transisi sehingga penari berpindah posisi secara terputus-putus",
+          D: "Ketidaksesuaian antara suasana musik pengiring dengan ekspresi wajah penari",
+          E: "Penggunaan level gerak yang selalu sama dari awal hingga akhir"
+        },
+        answer: "A",
+        explanation: "Rangkaian gerak tari yang baik memiliki alur yang menyatu dengan tema, transisi logis antarbagian, serta variasi dinamika (ruang, waktu, tenaga, dan level)."
+      },
+
+      // Soal 16: Gerak Tari Unsur Dasar (unsur ruang, waktu, dan tenaga dalam gerak tari)
+      {
+        id: 16,
+        topic: "Gerak Tari Unsur Dasar",
+        question: "Unsur 'waktu' dalam gerak tari berkaitan erat dengan...",
+        options: {
+          A: "Ketinggian lompatan dan arah hadap penari",
+          B: "Tempo (cepat-lambatnya gerak), ritme, dan durasi penyelesaian suatu rangkaian gerak",
+          C: "Intensitas kekuatan otot saat melakukan hentakan kaki",
+          D: "Jenis kain yang digunakan untuk kostum penari",
+          E: "Luas ukuran panggung pertunjukan"
+        },
+        answer: "B",
+        explanation: "Unsur waktu mengatur kecepatan gerak (tempo), ketukan irama (ritme), dan lama waktu (durasi) yang dibutuhkan untuk melakukan gerakan."
+      },
+
+      // Soal 17, 18, 19: Pengertian dan Jenis Tari (pengertian seni tari serta membedakan tari tradisional, modern, kontemporer, rakyat, dan klasik)
+      {
+        id: 17,
+        topic: "Pengertian dan Jenis Tari",
+        question: "Seni tari secara umum dapat didefinisikan sebagai cabang seni yang menggunakan media utama berupa...",
+        options: {
+          A: "Goresan warna dan garis di atas bidang dua dimensi",
+          B: "Gerak tubuh manusia yang ritmis, ekspresif, dan estetis sebagai ungkapan jiwa",
+          C: "Rangkaian nada dan bunyi instrumen musik",
+          D: "Dialog lisan dan akting peran di atas panggung",
+          E: "Susunan kata-kata puitis dalam bentuk prosa"
+        },
+        answer: "B",
+        explanation: "Media utama seni tari adalah gerak tubuh manusia yang diolah secara ritmis dan estetis (wiraga, wirama, wirasa) untuk mengekspresikan gagasan atau perasaan."
+      },
+      {
+        id: 18,
+        topic: "Pengertian dan Jenis Tari",
+        question: "Perbedaan mendasar antara tari tradisional klasik dengan tari tradisional kerakyatan terletak pada...",
+        options: {
+          A: "Tari klasik berkembang di lingkungan istana/keraton dengan aturan baku yang ketat, sedangkan tari rakyat tumbuh di masyarakat umum dengan gerak lebih spontan dan meriah",
+          B: "Tari klasik tidak memiliki iringan musik, sedangkan tari rakyat selalu menggunakan orkestra simfoni",
+          C: "Tari klasik berasal dari luar negeri, sedangkan tari rakyat hanya ada di ibu kota",
+          D: "Tari klasik bebas dari aturan estetika, sedangkan tari rakyat sangat kaku dan tertutup",
+          E: "Tari klasik hanya ditarikan anak-anak, sedangkan tari rakyat khusus bangsawan"
+        },
+        answer: "A",
+        explanation: "Tari klasik lahir dan dipelihara di lingkungan keraton dengan standar estetika tinggi dan pakem ketat (misal Bedhaya), sementara tari rakyat hidup di tengah masyarakat dengan karakter akrab, dinamis, dan komunikatif."
+      },
+      {
+        id: 19,
+        topic: "Pengertian dan Jenis Tari",
+        question: "Jenis tari yang tidak terikat pada aturan tradisi lama, bersifat eksperimental, reflektif terhadap isu kekinian, serta sering menghadirkan kebebasan bentuk gerak yang unik disebut...",
+        options: {
+          A: "Tari primitif",
+          B: "Tari klasik keraton",
+          C: "Tari kontemporer",
+          D: "Tari upacara panen",
+          E: "Tari pergaulan daerah"
+        },
+        answer: "C",
+        explanation: "Tari kontemporer menekankan kebebasan eksplorasi konseptual dan gerak non-konvensional yang merefleksikan gagasan atau fenomena masa kini."
+      },
+
+      // Soal 20, 21, 22, 23: Unsur dan Tujuan Tari Kreasi (tujuan penciptaan tari kreasi serta penyusunan rangkaian gerak tari)
+      {
+        id: 20,
+        topic: "Unsur dan Tujuan Tari Kreasi",
+        question: "Dalam penyusunan karya tari kreasi, proses penghalusan dan pembentukan gerak keseharian (gerak maknawi/wantah) agar bernilai indah dan artistik disebut...",
+        options: {
+          A: "Distorsi dan stilasi gerak",
+          B: "Improvisasi acak",
+          C: "Blocking panggung",
+          D: "Artikulasi vokal",
+          E: "Akulturasi kostum"
+        },
+        answer: "A",
+        explanation: "Stilasi (penghalusan) dan distorsi (perombakan) mengubah gerak mentah/keseharian menjadi gerak tari yang memiliki nilai keindahan dan ekspresi artistik."
+      },
+      {
+        id: 21,
+        topic: "Unsur dan Tujuan Tari Kreasi",
+        question: "Tiga unsur utama penilaian dan penyusunan kualitas gerak dalam tari (wiraga, wirama, wirasa) memiliki keterkaitan erat. Yang dimaksud dengan 'wirasa' adalah...",
+        options: {
+          A: "Kemampuan menghafal hitungan ketukan kendang",
+          B: "Penghayatan, penjiwaan, dan ekspresi emosi yang sesuai dengan karakter serta tema tarian",
+          C: "Kelenturan fisik dan ketepatan teknik gerak anggota tubuh",
+          D: "Pemilihan warna kostum yang mencolok di bawah sorot lampu",
+          E: "Ketepatan perpindahan formasi garis lurus ke lingkaran"
+        },
+        answer: "B",
+        explanation: "Wiraga adalah keterampilan gerak raga, wirama adalah keselarasan dengan irama/tempo, dan wirasa adalah kedalaman penghayatan serta ekspresi rasa dalam menari."
+      },
+      {
+        id: 22,
+        topic: "Unsur dan Tujuan Tari Kreasi",
+        question: "Ketika menyusun rangkaian gerak tari kreasi bertema perjuangan, tujuan pemilihan gerak yang tegas, patah-patah, dan berenergi kuat adalah...",
+        options: {
+          A: "Menyamarkan pesan utama agar penonton sulit menebak tema",
+          B: "Menguatkan karakter gagah dan menyampaikan pesan semangat juang secara visual kepada penonton",
+          C: "Menghemat tenaga penari agar tidak berkeringat saat pentas",
+          D: "Mengikuti tren tarian hiburan ringan tanpa makna",
+          E: "Menghilangkan kebutuhan terhadap musik pengiring"
+        },
+        answer: "B",
+        explanation: "Pemilihan kualitas dan rangkaian gerak dalam tari kreasi bertujuan mengomunikasikan makna, suasana, dan karakter tema secara efektif."
+      },
+      {
+        id: 23,
+        topic: "Unsur dan Tujuan Tari Kreasi",
+        question: "Bagian klimaks dalam susunan rangkaian gerak sebuah karya tari kreasi berfungsi untuk...",
+        options: {
+          A: "Menjadi titik puncak ketegangan atau kekuatan ekspresi drama/dinamika sebelum menuju penyelesaian",
+          B: "Menandai penari baru memasuki panggung untuk memberi salam pembuka",
+          C: "Mengakhiri pertunjukan dengan penari meninggalkan panggung secara perlahan",
+          D: "Mengganti seluruh kostum penari di tengah panggung",
+          E: "Menurunkan intensitas musik hingga berhenti total di awal tarian"
+        },
+        answer: "A",
+        explanation: "Struktur dramatik komposisi tari umumnya memiliki pengenalan, pengembangan, klimaks (puncak dinamika/konflik), dan penyelesaian (ending)."
+      },
+
+      // Soal 24: Gerak Tari Unsur Dasar (unsur ruang, waktu, dan tenaga dalam gerak tari)
+      {
+        id: 24,
+        topic: "Gerak Tari Unsur Dasar",
+        question: "Penggunaan unsur 'tenaga' dalam gerak tari meliputi tiga aspek pengaturan energi, yaitu...",
+        options: {
+          A: "Intensitas (banyak-sedikitnya tenaga), aksen/tekanan (perubahan tenaga mendadak), dan kualitas (cara penyaluran tenaga)",
+          B: "Panjang, lebar, dan tinggi panggung pertunjukan",
+          C: "Durasi menit, detik, dan hitungan ketukan",
+          D: "Warna primer, sekunder, dan tersier pada busana",
+          E: "Arah hadap depan, belakang, dan serong"
+        },
+        answer: "A",
+        explanation: "Tenaga dalam gerak tari diatur melalui intensitas (kuat/lemah), aksen (tekanan kontras), dan kualitas (mengalir, tertahan, menghentak)."
+      },
+
+      // Soal 25, 26, 27: Fungsi dan Bentuk Tari (fungsi tari sebagai hiburan, pergaulan, upacara adat, dan pertunjukan beserta contohnya)
+      {
+        id: 25,
+        topic: "Fungsi dan Bentuk Tari",
+        question: "Tari Hudoq di Kalimantan dan Tari Sanghyang di Bali dipentaskan pada waktu dan tata cara ritual tertentu untuk memohon kesuburan, keselamatan, atau menolak bala. Berdasarkan fungsinya, tarian tersebut berperan sebagai...",
+        options: {
+          A: "Tari hiburan pribadi",
+          B: "Tari pergaulan muda-mudi",
+          C: "Tari sarana upacara adat / ritual",
+          D: "Tari pertunjukan komersial wisata",
+          E: "Tari olahraga kebugaran"
+        },
+        answer: "C",
+        explanation: "Tari upacara memiliki aturan waktu, tempat, serta perangkat ritual sakral yang berkaitan dengan kepercayaan dan adat istiadat masyarakat setempat."
+      },
+      {
+        id: 26,
+        topic: "Fungsi dan Bentuk Tari",
+        question: "Tari Tayub (Jawa Tengah/Timur), Tari Ronggeng/Ketuk Tilu (Jawa Barat), dan Tari Maengket sering berfungsi sebagai sarana mempererat keakraban sosial serta interaksi antarmasyarakat. Fungsi tari tersebut adalah sebagai...",
+        options: {
+          A: "Tari pergaulan",
+          B: "Tari pemujaan roh leluhur",
+          C: "Tari pengobatan penyakit",
+          D: "Tari penyambutan tamu kenegaraan keraton",
+          E: "Tari meditasi sakral"
+        },
+        answer: "A",
+        explanation: "Tari pergaulan menekankan kebersamaan, kegembiraan, dan interaksi sosial antarpenari maupun dengan masyarakat yang hadir."
+      },
+      {
+        id: 27,
+        topic: "Fungsi dan Bentuk Tari",
+        question: "Sebuah karya tari digarap secara serius dengan penataan koreografi, tata cahaya, kostum, dan artistik panggung yang matang untuk dinikmati nilai keindahannya oleh penonton secara khusus. Hal ini menunjukkan fungsi tari sebagai...",
+        options: {
+          A: "Tari upacara ritual",
+          B: "Tari pertunjukan (tontonan estetis)",
+          C: "Tari pemanggil hujan",
+          D: "Tari senam massal",
+          E: "Tari spontanitas tanpa konsep"
+        },
+        answer: "B",
+        explanation: "Tari pertunjukan (tontonan/theatrical dance) dirancang secara artistik untuk disajikan kepada audiens agar dapat diapresiasi nilai estetikanya."
+      },
+
+      // Soal 28: Gerak Tari Unsur Dasar (unsur ruang, waktu, dan tenaga dalam gerak tari)
+      {
+        id: 28,
+        topic: "Gerak Tari Unsur Dasar",
+        question: "Ketika seorang penari melakukan gerakan merentangkan kedua lengan selebar-lebarnya sambil melangkah lebar melintasi panggung, penari tersebut sedang memanfaatkan...",
+        options: {
+          A: "Volume ruang gerak yang luas",
+          B: "Ruang gerak sempit dan tertutup",
+          C: "Tempo statis tanpa perpindahan",
+          D: "Tenaga nol tanpa kontraksi otot",
+          E: "Level bawah secara permanen"
+        },
+        answer: "A",
+        explanation: "Rentangan anggota tubuh maksimal dan jangkauan langkah lebar menciptakan volume ruang gerak yang luas."
+      },
+
+      // Soal 29: Karakteristik Gerak Tari (karakter gerak berdasarkan penggunaan tenaga, tempo, level, dan sikap tubuh)
+      {
+        id: 29,
+        topic: "Karakteristik Gerak Tari",
+        question: "Karakter gerak tari yang menggunakan tenaga ringan/lembut, tempo lambat hingga sedang, serta alur gerak mengalir halus umumnya mencerminkan watak atau suasana...",
+        options: {
+          A: "Gagah perkasa dan penuh amarah",
+          B: "Lemah lembut, anggun, dan tenang",
+          C: "Kacau, panik, dan tergesa-gesa",
+          D: "Kasar dan penuh perlawanan fisik",
+          E: "Lucu dan jenaka secara berlebihan"
+        },
+        answer: "B",
+        explanation: "Kombinasi tenaga lembut, tempo lambat/sedang, dan gerak mengalir (sustained) membangun karakter anggun, halus, dan tenang."
+      },
+
+      // Soal 30: Gerak Tari Unsur Dasar (unsur ruang, waktu, dan tenaga dalam gerak tari)
+      {
+        id: 30,
+        topic: "Gerak Tari Unsur Dasar",
+        question: "Perubahan gerakan dari tempo sangat lambat ke gerakan cepat secara tiba-tiba dalam sebuah tarian bertujuan untuk...",
+        options: {
+          A: "Menghilangkan irama musik pengiring",
+          B: "Menciptakan variasi dinamika waktu agar tarian lebih hidup dan ekspresif",
+          C: "Membuat penari cepat kelelahan sebelum bagian akhir",
+          D: "Mengurangi luas area panggung yang digunakan",
+          E: "Mengganti fungsi properti tari"
+        },
+        answer: "B",
+        explanation: "Permainan tempo cepat dan lambat merupakan bagian dari pengolahan unsur waktu untuk menghadirkan dinamika yang menarik perhatian penonton."
+      },
+
+      // Soal 31: Fungsi dan Bentuk Tari (fungsi tari sebagai hiburan, pergaulan, upacara adat, dan pertunjukan beserta contohnya)
+      {
+        id: 31,
+        topic: "Fungsi dan Bentuk Tari",
+        question: "Tari yang ditarikan dengan tujuan utama memberikan rasa senang atau pelepas penat bagi pelakunya tanpa tuntutan artistik panggung yang rumit termasuk dalam fungsi tari sebagai...",
+        options: {
+          A: "Tari hiburan",
+          B: "Tari upacara sakral",
+          C: "Tari klasik istana",
+          D: "Tari dramatik kolosal",
+          E: "Tari ritual panen"
+        },
+        answer: "A",
+        explanation: "Tari hiburan berorientasi pada kegembiraan dan kepuasan batin penari/penonton dalam suasana santai tanpa aturan pertunjukan yang kaku."
+      },
+
+      // Soal 32: Pengertian dan Jenis Tari (pengertian seni tari serta membedakan tari tradisional, modern, kontemporer, rakyat, dan klasik)
+      {
+        id: 32,
+        topic: "Pengertian dan Jenis Tari",
+        question: "Tari Bedhaya Ketawang dan Tari Serimpi merupakan contoh tari tradisional berjenis...",
+        options: {
+          A: "Tari modern",
+          B: "Tari kontemporer",
+          C: "Tari klasik",
+          D: "Tari kreasi nontradisi",
+          E: "Tari pergaulan bebas"
+        },
+        answer: "C",
+        explanation: "Tari Bedhaya Ketawang dan Tari Serimpi merupakan warisan seni tari klasik lingkungan keraton Jawa yang memiliki nilai filosofis tinggi dan aturan gerak baku."
+      },
+
+      // Soal 33: Tari Kreasi Tradisi dan Nontradisi (membedakan karakteristik tari kreasi tradisi dan tari kreasi nontradisional)
+      {
+        id: 33,
+        topic: "Tari Kreasi Tradisi dan Nontradisi",
+        question: "Perbedaan utama antara tari kreasi berpolakan tradisi dengan tari kreasi nontradisi (modern) adalah...",
+        options: {
+          A: "Tari kreasi tradisi masih berpijak pada gerak, iringan, dan nilai budaya daerah sebagai akar garapan, sedangkan tari kreasi nontradisi melepaskan diri dari pola tradisi menuju bentuk baru",
+          B: "Tari kreasi tradisi tidak menggunakan musik, sedangkan tari kreasi nontradisi wajib menggunakan gamelan",
+          C: "Tari kreasi tradisi hanya boleh ditarikan secara individu, sedangkan nontradisi selalu berkelompok",
+          D: "Tari kreasi tradisi berasal dari budaya Barat, sedangkan nontradisi berasal dari keraton",
+          E: "Tidak ada perbedaan karena keduanya terikat aturan upacara adat yang sama"
+        },
+        answer: "A",
+        explanation: "Tari kreasi berpolakan tradisi tetap berakar pada kaidah seni tradisi setempat yang dikembangkan, sedangkan tari kreasi nontradisi mencari kebebasan bentuk baru di luar ikatan tradisi."
+      },
+
+      // Soal 34: Pengertian dan Jenis Tari (pengertian seni tari serta membedakan tari tradisional, modern, kontemporer, rakyat, dan klasik)
+      {
+        id: 34,
+        topic: "Pengertian dan Jenis Tari",
+        question: "Gaya tari seperti Hip-Hop, Breakdance, dan Jazz Dance yang berkembang mengikuti budaya populer perkotaan dan kebebasan ekspresi modern dikategorikan sebagai...",
+        options: {
+          A: "Tari klasik keraton",
+          B: "Tari upacara adat",
+          C: "Tari modern",
+          D: "Tari primitif pedalaman",
+          E: "Tari sakral ritual"
+        },
+        answer: "C",
+        explanation: "Hip-Hop, Breakdance, dan Jazz Dance termasuk tari modern yang berkembang di masyarakat modern dengan karakter dinamis dan bebas dari pakem tradisi daerah."
+      },
+
+      // Soal 35, 36, 37, 38, 39: Karakteristik Gerak Tari (mengidentifikasi karakter gerak berdasarkan penggunaan tenaga, tempo, level, dan sikap tubuh)
+      {
+        id: 35,
+        topic: "Karakteristik Gerak Tari",
+        question: "Dalam seni tari, posisi penari saat duduk bersimpuh, jongkok, atau berguling di lantai dikategorikan sebagai penggunaan...",
+        options: {
+          A: "Level tinggi",
+          B: "Level sedang",
+          C: "Level rendah",
+          D: "Tempo allegro",
+          E: "Tenaga eksplosif"
+        },
+        answer: "C",
+        explanation: "Level rendah mencakup posisi gerak yang dekat atau menyentuh permukaan lantai seperti duduk, bersimpuh, jongkok, dan berbaring."
+      },
+      {
+        id: 36,
+        topic: "Karakteristik Gerak Tari",
+        question: "Gerakan melompat tinggi di udara atau jinjit dengan tangan terangkat lurus ke atas merupakan contoh penerapan...",
+        options: {
+          A: "Level rendah",
+          B: "Level sedang",
+          C: "Level tinggi",
+          D: "Sikap tubuh pasif",
+          E: "Ruang gerak sempit"
+        },
+        answer: "C",
+        explanation: "Level tinggi dicapai saat penari melakukan gerakan melompat, melayang, atau menjinjit maksimal menjauhi lantai."
+      },
+      {
+        id: 37,
+        topic: "Karakteristik Gerak Tari",
+        question: "Posisi berdiri tegak dengan lutut sedikit ditekuk (mendhak) seperti posisi dasar pada banyak tari tradisional Nusantara termasuk dalam...",
+        options: {
+          A: "Level tinggi",
+          B: "Level sedang",
+          C: "Level bawah/lantai",
+          D: "Gerak tanpa keseimbangan",
+          E: "Pola lantai diagonal"
+        },
+        answer: "B",
+        explanation: "Level sedang berada pada kisaran posisi berdiri normal atau berdiri dengan lutut ditekuk (mendhak) yang menjadi tumpuan keseimbangan gerak tari."
+      },
+      {
+        id: 38,
+        topic: "Karakteristik Gerak Tari",
+        question: "Sikap tubuh dada terbuka tegap, pandangan tajam lurus ke depan, langkah kaki lebar, serta penggunaan tenaga kuat dan aksen tegas mencerminkan karakter gerak...",
+        options: {
+          A: "Putri halus (luruh)",
+          B: "Gagah / maskulin yang berwibawa",
+          C: "Lemah lunglai tanpa semangat",
+          D: "Sedih dan putus asa",
+          E: "Pasif dan pemalu"
+        },
+        answer: "B",
+        explanation: "Postur tegap terbuka, tatapan tajam, langkah mantap, dan energi kuat merupakan ciri khas karakter gerak gagah/tegas."
+      },
+      {
+        id: 39,
+        topic: "Karakteristik Gerak Tari",
+        question: "Penggunaan variasi level (rendah, sedang, tinggi) secara bergantian dalam tari kelompok sangat bermanfaat untuk...",
+        options: {
+          A: "Membuat komposisi visual panggung tampak dinamis, berdimensi, dan tidak monoton",
+          B: "Menghilangkan kebutuhan terhadap iringan musik",
+          C: "Membuat semua penari selalu berada di ketinggian yang sama",
+          D: "Mengurangi jumlah penari yang tampil di atas pentas",
+          E: "Mengganti fungsi tata rias wajah"
+        },
+        answer: "A",
+        explanation: "Variasi level menciptakan kontras ketinggian visual antarpemain sehingga komposisi panggung terlihat dinamis dan menarik."
+      },
+
+      // Soal 40, 41, 42, 43: Unsur Pendukung Tari (simbol dan fungsi kostum, tata rias, properti, musik iringan, dan pencahayaan dalam pertunjukan tari)
+      {
+        id: 40,
+        topic: "Unsur Pendukung Tari",
+        question: "Selain memperindah penampilan penari, fungsi utama kostum (tata busana) dalam pertunjukan tari adalah...",
+        options: {
+          A: "Menghambat kelincahan gerak penari agar tidak melompat terlalu tinggi",
+          B: "Memperjelas karakter/peran yang dibawakan, latar budaya daerah, serta mendukung ekspresi gerak",
+          C: "Menggantikan peran musik iringan selama pertunjukan berlangsung",
+          D: "Menutupi seluruh ekspresi wajah penari dari penonton",
+          E: "Menentukan tempo cepat atau lambatnya ketukan kendang"
+        },
+        answer: "B",
+        explanation: "Tata busana berfungsi membentuk siluet tubuh, menegaskan identitas karakter/tokoh dan asal budaya, serta harus dirancang nyaman untuk bergerak."
+      },
+      {
+        id: 41,
+        topic: "Unsur Pendukung Tari",
+        question: "Dalam pertunjukan tari tradisional maupun kreasi, penggunaan warna merah menyala pada tata rias dan kostum sering menyimbolkan karakter...",
+        options: {
+          A: "Kesedihan mendalam dan duka cita",
+          B: "Keberanian, semangat membara, kekuatan, atau watak tegas",
+          C: "Kesucian, kepasrahan, dan ketenangan batin",
+          D: "Kelesuan dan ketidakberdayaan",
+          E: "Kesederhanaan alam pedesaan"
+        },
+        answer: "B",
+        explanation: "Secara simbolis dalam seni pertunjukan, warna merah melambangkan keberanian, energi kuat, gelora semangat, atau karakter yang tegas/berani."
+      },
+      {
+        id: 42,
+        topic: "Unsur Pendukung Tari",
+        question: "Peran musik iringan dalam pertunjukan seni tari tidak hanya sebagai pengatur tempo/ketukan gerak, tetapi juga berfungsi sebagai...",
+        options: {
+          A: "Pembangun suasana dramatik, penguat ekspresi penari, serta pemberi aksen pada gerakan tertentu",
+          B: "Pengganti seluruh gerakan tubuh penari di atas panggung",
+          C: "Penentu ukuran luas area panggung",
+          D: "Alat untuk mengukur berat kostum penari",
+          E: "Penghapus makna simbolik dari tema tarian"
+        },
+        answer: "A",
+        explanation: "Musik iringan (baik internal dari tubuh penari maupun eksternal dari instrumen/vokal) menghidupkan suasana, mengatur ritme, dan mempertegas aksen gerak."
+      },
+      {
+        id: 43,
+        topic: "Unsur Pendukung Tari",
+        question: "Tata cahaya (lighting) dalam sebuah pertunjukan tari di gedung tertutup memiliki fungsi artistik utama untuk...",
+        options: {
+          A: "Menerangi area pentas, membentuk dimensi ruang/fokus perhatian penonton, serta menciptakan suasana emosional adegan",
+          B: "Menggantikan fungsi tata rias karakter pada wajah penari",
+          C: "Mengatur urutan masuk dan keluarnya pemusik di belakang layar",
+          D: "Menambah beban properti yang dibawa oleh penari",
+          E: "Menghilangkan bayangan tubuh penari secara mutlak di setiap adegan"
+        },
+        answer: "A",
+        explanation: "Tata cahaya berfungsi menerangi panggung, mengarahkan fokus penonton pada bagian tertentu (spotlight), dan membangun atmosfer dramatik melalui warna dan intensitas cahaya."
+      },
+
+      // Soal 44, 45, 46, 47: Konteks Budaya dalam Tari (menganalisis hubungan tari dengan nilai budaya, sejarah, dan kehidupan sosial masyarakat)
+      {
+        id: 44,
+        topic: "Konteks Budaya dalam Tari",
+        question: "Tari Saman dari Aceh menampilkan kekompakan gerak tangan, tepukan dada, serta syair nasihat keagamaan secara serempak. Hal ini mencerminkan nilai budaya dan kehidupan sosial masyarakat berupa...",
+        options: {
+          A: "Individualisme dan persaingan antaranggota kelompok",
+          B: "Kebersamaan, kekompakan, gotong royong, dan religiusitas masyarakat",
+          C: "Penolakan terhadap kerja sama tim dalam masyarakat",
+          D: "Keinginan untuk tampil menonjol secara pribadi di atas kepentingan bersama",
+          E: "Pemisahan antara nilai seni dan nilai moral"
+        },
+        answer: "B",
+        explanation: "Tari Saman sarat nilai pendidikan, keagamaan, sopan santun, kepahlawanan, serta kekompakan kolektif yang mencerminkan jati diri masyarakat Gayo/Aceh."
+      },
+      {
+        id: 45,
+        topic: "Konteks Budaya dalam Tari",
+        question: "Banyak tari tradisional di daerah agraris Indonesia (seperti Tari Pakarena atau tari syukur panen) diciptakan berkaitan erat dengan siklus pertanian. Analisis yang paling tepat terhadap fenomena tersebut adalah...",
+        options: {
+          A: "Seni tari lahir dari pengalaman hidup, mata pencaharian, dan rasa syukur masyarakat terhadap alam lingkungannya",
+          B: "Masyarakat agraris tidak mengenal bentuk kesenian selain tari",
+          C: "Tari panen hanya diciptakan untuk keperluan ekspor budaya",
+          D: "Gerak tari agraris tidak memiliki hubungan dengan kebiasaan masyarakat setempat",
+          E: "Semua tari daerah pertanian berasal dari satu provinsi yang sama"
+        },
+        answer: "A",
+        explanation: "Karya tari tumbuh dari konteks sosial, ekologi, dan mata pencaharian masyarakatnya sebagai bentuk ekspresi syukur serta doa bagi kesejahteraan bersama."
+      },
+      {
+        id: 46,
+        topic: "Konteks Budaya dalam Tari",
+        question: "Beberapa tari tradisional di Nusantara memiliki latar belakang sejarah perjuangan melawan penjajah atau kisah kepahlawanan lokal. Fungsi pelestarian tarian bertema sejarah tersebut bagi generasi masa kini adalah...",
+        options: {
+          A: "Sebagai media pewarisan nilai patriotisme, identitas sejarah daerah, dan jati diri bangsa",
+          B: "Untuk memicu permusuhan antarwilayah di masa sekarang",
+          C: "Sebagai syarat wajib untuk mengikuti pertandingan olahraga nasional",
+          D: "Untuk menggantikan seluruh mata pelajaran sejarah di sekolah",
+          E: "Agar masyarakat melupakan perkembangan seni modern"
+        },
+        answer: "A",
+        explanation: "Tari yang berakar pada peristiwa sejarah menjadi dokumen budaya hidup yang menanamkan kesadaran sejarah, kebanggaan identitas, dan nilai kepahlawanan."
+      },
+      {
+        id: 47,
+        topic: "Konteks Budaya dalam Tari",
+        question: "Perubahan fungsi beberapa tari ritual daerah menjadi tari penyambutan tamu atau pertunjukan festival budaya menunjukkan bahwa seni tari...",
+        options: {
+          A: "Bersifat statis dan tidak pernah mengalami perkembangan",
+          B: "Dinamis dan mampu beradaptasi dengan perubahan kebutuhan sosial masyarakat tanpa harus kehilangan akar nilainya",
+          C: "Kehilangan seluruh makna keindahannya saat ditampilkan di festival",
+          D: "Hanya dapat dipahami oleh masyarakat luar negeri",
+          E: "Tidak lagi memerlukan latihan teknik gerak yang baik"
+        },
+        answer: "B",
+        explanation: "Seni tari merupakan bagian kebudayaan yang dinamis; fungsinya dapat bertransformasi mengikuti dinamika sosial masyarakat sambil tetap menjaga esensi estetikanya."
+      },
+
+      // Soal 48, 49: Pola Lantai dan Properti Tari (mengidentifikasi makna pola lantai serta penggunaan properti dalam pertunjukan tari)
+      {
+        id: 48,
+        topic: "Pola Lantai dan Properti Tari",
+        question: "Dalam koreografi tari kelompok, pola lantai garis lurus (vertikal/horizontal) sering dimaknai sebagai simbol...",
+        options: {
+          A: "Kejujuran, ketegasan, kesederhanaan, dan hubungan vertikal maupun persatuan antarsesama",
+          B: "Kekacauan, kebingungan, dan ketidakteraturan",
+          C: "Gerakan berputar tanpa tujuan yang jelas",
+          D: "Perpisahan total antarpenari di panggung",
+          E: "Kelemahan karakter tokoh dalam cerita"
+        },
+        answer: "A",
+        explanation: "Garis lurus (vertikal maupun horizontal) memberi kesan kuat, jujur, tegas, serta melambangkan hubungan dengan Tuhan (vertikal) atau ikatan sosial (horizontal)."
+      },
+      {
+        id: 49,
+        topic: "Pola Lantai dan Properti Tari",
+        question: "Benda perlengkapan yang dibawa dan dimainkan langsung oleh penari sebagai bagian integral dari gerak tari (seperti kipas pada Tari Pakarena, piring pada Tari Piring, atau tameng pada Tari Perang) disebut...",
+        options: {
+          A: "Setting dekorasi latar belakang panggung",
+          B: "Properti tari (dance property)",
+          C: "Aksesori rambut statis",
+          D: "Instrumen musik pengiring",
+          E: "Tata cahaya efek khusus"
+        },
+        answer: "B",
+        explanation: "Properti tari adalah peralatan yang digunakan dan digerakkan oleh penari saat menari untuk memperkuat makna, karakter, dan keindahan gerak (berbeda dengan setting panggung yang diam)."
+      },
+
+      // Soal 50: Fungsi dan Bentuk Tari (fungsi tari sebagai hiburan, pergaulan, upacara adat, dan pertunjukan beserta contohnya)
+      {
+        id: 50,
+        topic: "Fungsi dan Bentuk Tari",
+        question: "Pasangan yang paling tepat antara nama tarian Nusantara dengan fungsi utamanya dalam masyarakat adalah...",
+        options: {
+          A: "Tari Seblang (Banyuwangi) — Tari upacara adat/ritual masyarakat",
+          B: "Tari Bedhaya Ketawang — Tari olahraga kebugaran massal",
+          C: "Tari Hudoq — Tari pergaulan remaja perkotaan",
+          D: "Tari Sanghyang — Tari hiburan komersial di pusat perbelanjaan",
+          E: "Tari Tayub — Tari ritual pemujaan arwah leluhur keraton"
+        },
+        answer: "A",
+        explanation: "Tari Seblang di Banyuwangi merupakan tradisi ritual adat bersih desa dan tolak bala, sehingga tepat dikategorikan sebagai tari upacara adat."
+      }
+    ];
+
+    // State Aplikasi
+    const appState = {
+      userAnswers: {}, // { [questionId]: 'A' | 'B' | 'C' | 'D' | 'E' }
+      isSubmitted: false,
+      currentFilter: 'all', // 'all' | 'wrong' | 'correct' | 'blank'
+      pendingSubmitConfirm: false
+    };
+
+    // Referensi Elemen DOM
+    const navGridEl = document.getElementById('navGrid');
+    const questionsListEl = document.getElementById('questionsList');
+    const headerAnsweredTextEl = document.getElementById('headerAnsweredText');
+    const headerScoreTextEl = document.getElementById('headerScoreText');
+    const progressTextEl = document.getElementById('progressText');
+    const progressBarEl = document.getElementById('progressBar');
+    const modeBadgeEl = document.getElementById('modeBadge');
+    const bottomHelperTextEl = document.getElementById('bottomHelperText');
+    const scoreResultCardEl = document.getElementById('scoreResultCard');
+    const finalScoreValueEl = document.getElementById('finalScoreValue');
+    const finalFeedbackMessageEl = document.getElementById('finalFeedbackMessage');
+    const statCorrectEl = document.getElementById('statCorrect');
+    const statWrongEl = document.getElementById('statWrong');
+    const statBlankEl = document.getElementById('statBlank');
+    const notificationBarEl = document.getElementById('notificationBar');
+
+    /**
+     * Escaping karakter HTML agar aman dirender.
+     */
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * Menampilkan notifikasi non-alert di bagian atas area soal.
+     */
+    function showNotification(message, variant = 'info') {
+      notificationBarEl.className =
+        'rounded-xl px-4 py-3 mb-6 text-xs sm:text-sm font-medium border transition-all flex items-center justify-between gap-3';
+
+      if (variant === 'warning') {
+        notificationBarEl.classList.add('bg-neonRed/10', 'border-neonRed/45', 'text-neonRed');
+      } else if (variant === 'success') {
+        notificationBarEl.classList.add('bg-neonGreen/10', 'border-neonGreen/45', 'text-neonGreen');
+      } else {
+        notificationBarEl.classList.add('bg-neonPurple/15', 'border-neonPurple/45', 'text-purple-200');
+      }
+
+      notificationBarEl.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+        <button type="button" id="dismissNotifBtn" class="text-xs font-bold px-2 py-1 rounded hover:bg-white/10 cursor-pointer" aria-label="Tutup notifikasi">✕</button>
+      `;
+
+      document.getElementById('dismissNotifBtn').addEventListener('click', () => {
+        notificationBarEl.classList.add('hidden');
+      });
+    }
+
+    /**
+     * Memperbarui bar progres dan counter terjawab.
+     */
+    function updateProgress() {
+      const total = QUESTIONS_BANK.length;
+      const answeredCount = Object.keys(appState.userAnswers).length;
+      const percentage = Math.round((answeredCount / total) * 100);
+
+      headerAnsweredTextEl.textContent = `${answeredCount} / ${total}`;
+      progressTextEl.textContent = `Progres Pengerjaan: ${answeredCount} dari ${total} soal terjawab (${percentage}%)`;
+      progressBarEl.style.width = `${percentage}%`;
+
+      if (!appState.isSubmitted) {
+        bottomHelperTextEl.textContent = `Terjawab ${answeredCount} dari ${total} soal. Tekan tombol Kumpulkan Jawaban untuk melihat skor akhir, kunci jawaban benar, serta pembahasan tiap soal.`;
+      }
+    }
+
+    /**
+     * Merender grid navigasi nomor 1 - 50 pada sidebar.
+     */
+    function renderNavigationGrid() {
+      navGridEl.innerHTML = '';
+
+      QUESTIONS_BANK.forEach((item) => {
+        const chosen = appState.userAnswers[item.id];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = item.id;
+        btn.setAttribute('aria-label', `Menuju soal nomor ${item.id}`);
+
+        let btnClasses =
+          'bg-bgCard text-slate-300 border-borderSubtle hover:border-neonPurple hover:text-white';
+
+        if (appState.isSubmitted) {
+          if (chosen === item.answer) {
+            btnClasses = 'bg-neonGreen/20 text-neonGreen border-neonGreen font-extrabold';
+          } else if (chosen && chosen !== item.answer) {
+            btnClasses = 'bg-neonRed/20 text-neonRed border-neonRed font-extrabold';
+          } else {
+            btnClasses = 'bg-bgCard text-slate-400 border-borderSubtle font-semibold';
+          }
+        } else if (chosen) {
+          btnClasses = 'bg-neonPurple/30 text-purple-200 border-neonPurple font-bold';
+        }
+
+        btn.className = `h-9 sm:h-10 rounded-lg text-xs sm:text-sm border transition flex items-center justify-center cursor-pointer ${btnClasses}`;
+
+        btn.addEventListener('click', () => {
+          // Jika sedang memakai filter yang menyembunyikan soal ini, kembalikan filter ke 'all'
+          if (appState.isSubmitted && appState.currentFilter !== 'all') {
+            appState.currentFilter = 'all';
+            updateFilterTabsUI('all');
+            renderQuestionsList();
+          }
+
+          const cardEl = document.getElementById(`soal-${item.id}`);
+          if (cardEl) {
+            cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            cardEl.classList.add('ring-2', 'ring-neonPurple');
+            setTimeout(() => {
+              cardEl.classList.remove('ring-2', 'ring-neonPurple');
+            }, 900);
+          }
+        });
+
+        navGridEl.appendChild(btn);
+      });
+    }
+
+    /**
+     * Merender daftar kartu soal (1 - 50).
+     * Sebelum submitted: kunci jawaban dan pembahasan disembunyikan sepenuhnya.
+     * Sesudah submitted: menampilkan status benar/salah/kosong, kunci jawaban benar, dan pembahasan.
+     */
+    function renderQuestionsList() {
+      questionsListEl.innerHTML = '';
+
+      QUESTIONS_BANK.forEach((item) => {
+        const chosen = appState.userAnswers[item.id];
+        const isCorrect = appState.isSubmitted && chosen === item.answer;
+        const isWrong = appState.isSubmitted && Boolean(chosen) && chosen !== item.answer;
+        const isBlank = appState.isSubmitted && !chosen;
+
+        // Terapkan filter pasca-pengumpulan
+        if (appState.isSubmitted) {
+          if (appState.currentFilter === 'correct' && !isCorrect) return;
+          if (appState.currentFilter === 'wrong' && !isWrong) return;
+          if (appState.currentFilter === 'blank' && !isBlank) return;
+        }
+
+        const article = document.createElement('article');
+        article.id = `soal-${item.id}`;
+
+        let borderStyle = 'border-borderSubtle hover:border-neonPurple/55';
+        if (appState.isSubmitted) {
+          if (isCorrect) {
+            borderStyle = 'border-neonGreen/55 shadow-glowGreen';
+          } else if (isWrong) {
+            borderStyle = 'border-neonRed/55 shadow-glowRed';
+          } else {
+            borderStyle = 'border-slate-600/60';
+          }
+        } else if (chosen) {
+          borderStyle = 'border-neonPurple/50';
+        }
+
+        article.className = `rounded-2xl bg-bgPanel/90 border ${borderStyle} p-4 sm:p-6 transition-all backdrop-blur-md`;
+
+        // Lencana status soal di pojok kanan atas kartu
+        let statusPill = '';
+        if (appState.isSubmitted) {
+          if (isCorrect) {
+            statusPill = `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-neonGreen/15 text-neonGreen border border-neonGreen/45">✓ Jawaban Benar</span>`;
+          } else if (isWrong) {
+            statusPill = `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-neonRed/15 text-neonRed border border-neonRed/45">✕ Jawaban Salah</span>`;
+          } else {
+            statusPill = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-bgCard text-slate-300 border border-borderSubtle">• Tidak Dijawab</span>`;
+          }
+        } else if (chosen) {
+          statusPill = `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-neonPurple/20 text-purple-200 border border-neonPurple/45">Dipilih: ${chosen}</span>`;
+        }
+
+        // Opsi Jawaban A, B, C, D, E
+        const optionLetters = ['A', 'B', 'C', 'D', 'E'];
+        const optionsMarkup = optionLetters
+          .map((letter) => {
+            const isSelected = chosen === letter;
+            const isAnswerKey = item.answer === letter;
+
+            let optionBoxClass =
+              'bg-bgCard/90 border-borderSubtle text-slate-200 hover:border-neonPurple/75 hover:bg-bgHover';
+            let letterBadgeClass = 'bg-bgPanel text-slate-300 border-borderSubtle';
+
+            if (!appState.isSubmitted) {
+              if (isSelected) {
+                optionBoxClass = 'bg-neonPurple/20 border-neonPurple text-white';
+                letterBadgeClass = 'bg-neonPurple text-white border-neonPurple font-extrabold';
+              }
+            } else {
+              // Setelah dikumpulkan: sorot kunci jawaban benar & jawaban user yang salah
+              if (isAnswerKey) {
+                optionBoxClass = 'bg-neonGreen/15 border-neonGreen text-white';
+                letterBadgeClass = 'bg-neonGreen text-bgBase border-neonGreen font-extrabold';
+              } else if (isSelected && !isAnswerKey) {
+                optionBoxClass = 'bg-neonRed/15 border-neonRed text-rose-100';
+                letterBadgeClass = 'bg-neonRed text-white border-neonRed font-extrabold';
+              } else {
+                optionBoxClass = 'bg-bgCard/50 border-borderSubtle/70 text-slate-400 opacity-80';
+                letterBadgeClass = 'bg-bgPanel text-slate-500 border-borderSubtle';
+              }
+            }
+
+            return `
+              <button
+                type="button"
+                data-question-id="${item.id}"
+                data-choice="${letter}"
+                ${appState.isSubmitted ? 'disabled' : ''}
+                class="choice-btn w-full text-left p-3.5 sm:p-4 rounded-xl border ${optionBoxClass} flex items-start gap-3 transition ${appState.isSubmitted ? 'cursor-default' : 'cursor-pointer'}"
+              >
+                <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg border ${letterBadgeClass} text-xs sm:text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  ${letter}
+                </span>
+                <span class="text-xs sm:text-sm leading-relaxed flex-1">${escapeHtml(item.options[letter])}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        // Bagian Kunci Jawaban Benar & Pembahasan (HANYA dirender jika appState.isSubmitted === true)
+        let answerKeyAndExplanationHtml = '';
+        if (appState.isSubmitted) {
+          const userChoiceLabel = chosen
+            ? `Jawabanmu: <strong class="${isCorrect ? 'text-neonGreen' : 'text-neonRed'}">${chosen}</strong>`
+            : `Jawabanmu: <strong class="text-slate-300">Kosong</strong>`;
+
+          answerKeyAndExplanationHtml = `
+            <div class="mt-4 pt-4 border-t border-borderSubtle rounded-xl bg-bgCard/95 p-4 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-neonPurple">
+                  Kunci Jawaban &amp; Pembahasan Soal #${item.id}
+                </span>
+                <div class="flex flex-wrap items-center gap-3 text-xs">
+                  <span>${userChoiceLabel}</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-neonGreen/15 text-neonGreen border border-neonGreen/40 font-extrabold">
+                    Kunci Jawaban Benar: ${item.answer}
+                  </span>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                ${escapeHtml(item.explanation)}
+              </p>
+            </div>
+          `;
+        }
+
+        article.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-lg bg-neonPurple/20 text-neonPurple border border-neonPurple/35 text-xs sm:text-sm font-extrabold">
+                Soal #${item.id}
+              </span>
+              <span class="text-[11px] sm:text-xs font-medium text-slate-400">
+                ${escapeHtml(item.topic)}
+              </span>
+            </div>
+            ${statusPill}
+          </div>
+
+          <h3 class="text-sm sm:text-base font-semibold text-white leading-relaxed mb-4">
+            ${escapeHtml(item.question)}
+          </h3>
+
+          <div class="grid grid-cols-1 gap-2.5">
+            ${optionsMarkup}
+          </div>
+
+          ${answerKeyAndExplanationHtml}
+        `;
+
+        questionsListEl.appendChild(article);
+      });
+
+      // Tampilan fallback apabila hasil filter kosong
+      if (questionsListEl.children.length === 0) {
+        questionsListEl.innerHTML = `
+          <div class="rounded-2xl bg-bgPanel border border-borderSubtle p-8 text-center space-y-2">
+            <p class="text-base font-bold text-white">Tidak ada soal pada kategori filter yang dipilih.</p>
+            <p class="text-xs sm:text-sm text-slate-400">Pilih tab filter "Semua" untuk menampilkan seluruh 50 soal beserta pembahasannya.</p>
+          </div>
+        `;
+      }
+
+      // Event listener pemilihan opsi jawaban
+      document.querySelectorAll('.choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (appState.isSubmitted) return;
+          const qId = Number(btn.dataset.questionId);
+          const choice = btn.dataset.choice;
+          appState.userAnswers[qId] = choice;
+          appState.pendingSubmitConfirm = false;
+
+          updateProgress();
+          renderNavigationGrid();
+          renderQuestionsList();
+        });
+      });
+    }
+
+    /**
+     * Memperbarui tampilan aktif tab filter pembahasan.
+     */
+    function updateFilterTabsUI(activeTab) {
+      document.querySelectorAll('.filter-tab').forEach((tab) => {
+        const filterName = tab.dataset.filter;
+        if (filterName === activeTab) {
+          tab.classList.add('ring-2', 'ring-neonPurple', 'bg-neonPurple/25', 'text-white');
+        } else {
+          tab.classList.remove('ring-2', 'ring-neonPurple', 'bg-neonPurple/25', 'text-white');
+        }
+      });
+    }
+
+    /**
+     * Memproses pengumpulan jawaban, menghitung skor (0-100), dan membuka kunci jawaban + pembahasan.
+     */
+    function handleSubmitQuiz() {
+      if (appState.isSubmitted) {
+        scoreResultCardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      const total = QUESTIONS_BANK.length;
+      const answeredCount = Object.keys(appState.userAnswers).length;
+
+      // Jika masih ada soal kosong, beri peringatan ramah satu kali; klik kedua langsung mengumpulkan
+      if (answeredCount < total && !appState.pendingSubmitConfirm) {
+        const remaining = total - answeredCount;
+        appState.pendingSubmitConfirm = true;
+        showNotification(
+          `Masih terdapat ${remaining} soal yang belum dijawab. Klik "Kumpulkan Jawaban" sekali lagi jika kamu yakin ingin langsung melihat nilai dan pembahasannya.`,
+          'warning'
+        );
+        return;
+      }
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let blankCount = 0;
+
+      QUESTIONS_BANK.forEach((item) => {
+        const ans = appState.userAnswers[item.id];
+        if (!ans) {
+          blankCount += 1;
+        } else if (ans === item.answer) {
+          correctCount += 1;
+        } else {
+          wrongCount += 1;
+        }
+      });
+
+      // Hitung nilai otomatis skala 0 - 100
+      const numericScore = (correctCount / total) * 100;
+      const displayScore = Number.isInteger(numericScore) ? String(numericScore) : numericScore.toFixed(1);
+
+      appState.isSubmitted = true;
+      appState.currentFilter = 'all';
+      appState.pendingSubmitConfirm = false;
+
+      // Update header & badge mode
+      headerScoreTextEl.textContent = `${displayScore} / 100`;
+      headerScoreTextEl.className = `text-xl font-extrabold mt-0.5 ${numericScore >= 75 ? 'text-neonGreen' : 'text-neonRed'}`;
+
+      modeBadgeEl.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${numericScore >= 75 ? 'bg-neonGreen' : 'bg-neonRed'}"></span>
+        Terkumpul • Kunci Jawaban &amp; Pembahasan Terbuka
+      `;
+      modeBadgeEl.className = `inline-flex items-center gap-2 font-bold ${numericScore >= 75 ? 'text-neonGreen' : 'text-neonRed'}`;
+
+      // Isi kartu hasil skor
+      finalScoreValueEl.textContent = displayScore;
+      finalScoreValueEl.className = numericScore >= 75 ? 'text-neonGreen' : 'text-neonRed';
+
+      statCorrectEl.textContent = String(correctCount);
+      statWrongEl.textContent = String(wrongCount);
+      statBlankEl.textContent = String(blankCount);
+
+      document.getElementById('countAllTab').textContent = String(total);
+      document.getElementById('countWrongTab').textContent = String(wrongCount);
+      document.getElementById('countCorrectTab').textContent = String(correctCount);
+      document.getElementById('countBlankTab').textContent = String(blankCount);
+
+      if (numericScore >= 90) {
+        finalFeedbackMessageEl.textContent =
+          'Sangat memuaskan! Penguasaan konsep tari kreasi, unsur gerak, proses penciptaan, hingga konteks budaya sudah sangat kuat.';
+      } else if (numericScore >= 75) {
+        finalFeedbackMessageEl.textContent =
+          'Hasil yang bagus! Kamu sudah melampaui standar ketuntasan. Pelajari pembahasan pada nomor yang masih keliru untuk menyempurnakan persiapan PSAS.';
+      } else if (numericScore >= 55) {
+        finalFeedbackMessageEl.textContent =
+          'Cukup baik sebagai langkah latihan. Gunakan filter "Salah" dan "Kosong" di bawah ini untuk mempelajari kunci jawaban dan pembahasannya.';
+      } else {
+        finalFeedbackMessageEl.textContent =
+          'Terus semangat berlatih! Tinjau kembali pembahasan setiap nomor soal di bawah ini, lalu klik "Ulangi Latihan" untuk menguji pemahamanmu lagi.';
+      }
+
+      bottomHelperTextEl.textContent = `Jawaban telah dikumpulkan. Skor akhir kamu: ${displayScore} / 100 (${correctCount} benar, ${wrongCount} salah, ${blankCount} kosong).`;
+
+      notificationBarEl.classList.add('hidden');
+      scoreResultCardEl.classList.remove('hidden');
+      updateFilterTabsUI('all');
+
+      renderNavigationGrid();
+      renderQuestionsList();
+
+      scoreResultCardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /**
+     * Mengulang latihan dari awal (mengosongkan jawaban & menyembunyikan kembali kunci jawaban/pembahasan).
+     */
+    function handleResetQuiz() {
+      appState.userAnswers = {};
+      appState.isSubmitted = false;
+      appState.currentFilter = 'all';
+      appState.pendingSubmitConfirm = false;
+
+      headerScoreTextEl.textContent = '—';
+      headerScoreTextEl.className = 'text-xl font-extrabold text-slate-400 mt-0.5';
+
+      modeBadgeEl.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-neonPurple animate-pulse"></span>
+        Kunci Jawaban Terkunci (Mode Ujian)
+      `;
+      modeBadgeEl.className = 'inline-flex items-center gap-2 font-semibold text-neonPurple';
+
+      scoreResultCardEl.classList.add('hidden');
+      updateProgress();
+      renderNavigationGrid();
+      renderQuestionsList();
+
+      showNotification('Latihan soal berhasil direset. Silakan kerjakan kembali dari awal.', 'info');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Pemasangan Event Listener Tombol Kumpulkan, Ulangi, dan Filter
+    document.getElementById('submitSidebarBtn').addEventListener('click', handleSubmitQuiz);
+    document.getElementById('submitBottomBtn').addEventListener('click', handleSubmitQuiz);
+
+    document.getElementById('resetSidebarBtn').addEventListener('click', handleResetQuiz);
+    document.getElementById('resetBottomBtn').addEventListener('click', handleResetQuiz);
+    document.getElementById('retakeTopBtn').addEventListener('click', handleResetQuiz);
+
+    document.querySelectorAll('.filter-tab').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        if (!appState.isSubmitted) return;
+        appState.currentFilter = tabBtn.dataset.filter;
+        updateFilterTabsUI(appState.currentFilter);
+        renderQuestionsList();
+      });
+    });
+
+    // Render awal saat halaman selesai dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      updateProgress();
+      renderNavigationGrid();
+      renderQuestionsList();
+    });
+  </script>
+</body>
+</html>
